@@ -1,16 +1,17 @@
 {% extends 'base.html' %}
-{% block title %} Pay your order {% endblock %}
+{% load i18n %}
+{% block title %} {% translate 'Pay your order' %} {% endblock %}
 {% block content %}
 <div class="m-5">
-<h1>Order summary</h1>
+<h1>{% translate 'Order summary' %}</h1>
 <table class="table table-striped table-hover align-middle text-center my-5">
     <thead class="table-primary">
         <tr>
             <td>Image</td>
             <td>Product</td>
-            <td>Price</td>
-            <td>Quantity</td>
-            <td>Total</td>
+            <td>{% translate 'Price' %}</td>
+            <td>{% translate 'Quantity' %}</td>
+            <td>{% translate 'Total' %}</td>
         </tr>
     </thead>
     <tbody>
@@ -26,26 +27,26 @@
     </tbody>
     {% if order.coupon %}
     <tr>
-        <td>SubTotal</td>
+        <td>{% translate 'SubTotal' %}</td>
         <td colspan="3"></td>
         <td>${{order.get_total_price_before_discount|floatformat:2}}</td>
     </tr>
     <tr>
-        <td>"{{order.coupon.code}}" coupon
+        <td>"{{order.coupon.code}}" {% translate 'coupon' %}
             {{order.discount}} %OFF</td>
         <td colspan="3"></td>
         <td>-${{order.get_discount|floatformat:2}}</td>
     </tr>
     {% endif %}
     <tr class="table-primary">
-    <td >Total</td>
+    <td >{% translate 'Total' %}</td>
     <td colspan="3"></td>
     <td >${{order.get_total_cost|floatformat:2}}</td>
     </tr>
 </table>
 <form action="{% url 'payment:process' %}" method="post">
     {% csrf_token %}
-    <input type="submit" value="Pay now" class="btn btn-success">
+    <input type="submit" value="{% translate 'Pay now' %}" class="btn btn-success">
 </form>
 </div>
 {% endblock %}
