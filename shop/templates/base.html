@@ -1,4 +1,4 @@
-{% load static %}
+{% load i18n static %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -12,18 +12,19 @@
             integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
             crossorigin="anonymous">
 
-        <title>{%block title %} {% endblock%}</title>
+        <title>{%block title %} {% translate 'My shop' %}{% endblock%}</title>
     </head>
     <body>
         <!-- navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3"
+        dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}">
     <div class="container">
         <!-- Logo and Brand -->
-        <a class="navbar-brand d-flex align-items-center" href="#">
+        <a class="navbar-brand d-flex align-items-center" href="/">
             <img src="{% static 'images/coffee.png' %}"
                  alt="Logo" width="50" height="50"
-                 class="d-inline-block align-text-top me-2">
-            <span class="fw-bold fs-4 text-dark">Coffee Shop</span>
+                 class="d-inline-block align-text-top {% if LANGUAGE_CODE == 'fa' %}ms-2{% else %}me-2{% endif %}">
+            <span class="fw-bold fs-4 text-dark">{% translate 'Coffee Shop' %}</span>
         </a>
 
         <!-- Mobile Toggler -->
@@ -35,26 +36,49 @@
 
         <!-- Navbar Links -->
         <div class="collapse navbar-collapse" id="navbarMain">
-            <ul class="navbar-nav ms-auto align-items-center">
+            <ul class="navbar-nav {% if LANGUAGE_CODE == 'fa' %}ms-auto{% else %} me-auto{% endif %} align-items-center">
                 <li class="nav-item">
-                    <a class="nav-link active fw-semibold" href="{% url 'shop:product_list' %}">Home</a>
+                    <a class="nav-link active fw-semibold" href="{% url 'shop:product_list' %}">{% translate 'Home' %}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fw-semibold" href="{% url 'shop:product_list' %}">Products</a>
+                    <a class="nav-link fw-semibold" href="{% url 'shop:product_list' %}">{% translate 'Products' %}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fw-semibold" href="#">About Us</a>
+                    <a class="nav-link fw-semibold" href="#">{% translate 'About Us' %}</a>
                 </li>
+            </ul>
 
                 <!-- Shopping Cart Icon with Badge -->
-                <li class="nav-item ms-lg-3">
-                    <a class="btn  position-relative d-flex align-items-center px-3 fw-bold" 
-                       href="{% url 'cart:cart_detail' %}" data-bs-toggle="modal" data-bs-target="#cartModal">
-                        <!-- اگر از Bootstrap Icons استفاده می‌کنید -->
+                 <div class="d-flex align-items-center flex-column flex-lg-row gap-3 mt-3 mt-lg-0">
+                    
+
+            <!-- Language Switcher Section -->
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle d-flexn-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-globe"></i> 
+                    {% get_current_language as LANGUAGE_CODE %}
+                    {% if LANGUAGE_CODE == 'fa' %} فارسی{%else%} English {% endif %}
+                </button>
+                <ul class="dropdown-menu {% if LANGUAGE_CODE == 'fa' %} dropdown-menu-start {% else %} dropdown-menu-end {% endif %}">
+                    {% get_available_languages as languages %}
+                    {% get_language_info_list for languages as lngs %}
+                    {% for lng in lngs %}
+                        <li>
+                            <a class="dropdown-item {% if lng.code == LANGUAGE_CODE %}active{% endif %}" 
+                               href="/{{ lng.code }}/">
+                                {{ lng.name_local }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+        </div>
+        <a class="btn btn-outline-dark position-relative d-flex align-items-center px-3 py-2 fw-bold" 
+                       href="{% url 'cart:cart_detail' %}">
                         
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cart text-danger" viewBox="0 0 16 16">
                         <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                         </svg>
+                        <span>{% translate 'Cart' %}</span>
                         
                         
                         {% with total_items=cart|length %}
@@ -65,9 +89,9 @@
                             {% endif %}
                         {% endwith %}
                     </a>
-                </li>
-            </ul>
+                
         </div>
+    </div>
     </div>
 </nav>
 
