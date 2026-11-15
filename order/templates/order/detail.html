@@ -1,6 +1,7 @@
 {% extends 'admin/base_site.html' %}
+{% load i18n %}
 {% block title %}
-Order {{ order.id }}{{ block.super }}
+{% translate 'Order' %} {{ order.id }}{{ block.super }}
 {% endblock %}
 {% block breadcrumbs %}
 <div class="breadcrumbs">
@@ -14,36 +15,36 @@ Order {{ order.id }}{{ block.super }}
     <h1>Order {{order.id}}</h1>
     <ul class="object-tools">
         <li>
-            <a href="#" onclick="window.print();">Order Print</a>
+            <a href="#" onclick="window.print();">{% translate 'Order Print' %}</a>
         </li>
     </ul>
     <table >
         <tr>
-            <th>Created</th>
+            <th>{% translate 'Created' %}</th>
             <td>{{order.created}}</td>
         </tr>
         <tr>
-            <th>Customer</th>
+            <th>{% translate 'Customer' %}</th>
             <td>{{order.first_name}} {{order.last_name}}</td>
         </tr>
         <tr>
-            <th>Email</th>
+            <th>{% translate 'Email' %}</th>
             <td><a href="mailto:{{order.email}}"></a>{{order.email}}</td>
         </tr>
         <tr>
-            <th>Address</th>
-            <td>{{order.city}}, {{order.address}}, {{order.postal_code}}</td>
+            <th>{% translate 'Address' %}</th>
+            <td>{{order.city}}, {{order.address}}, {{order.postal_code}}</td>{% transl' %}ate '
         </tr>
         <tr>
-            <th>Total amount</th>
+            <th>{% translate 'Total amount' %}</th>
             <td>{{order.get_total_cost}}</td>
         </tr>
         <tr>
-            <th>Status</th>
-            <td>{% if status.paid %}Paid{%else%}Pending Payment{% endif %}</td>
+            <th>{% translate 'Status' %}</th>
+            <td>{% if status.paid %}{% translate 'Paid' %}{%else%}{% translate 'Pending Payment' %}{% endif %}</td>
         </tr>
         <tr>
-            <th>stripe Payment</th>
+            <th>{% translate 'stripe Payment' %}</th>
             <td>{% if order.stripe_id %}
                 <a href="{% url 'order.get_stripe_url' %}" target="_blank">{{order.stripe_id}}</a>
                 {% endif %}
@@ -52,14 +53,14 @@ Order {{ order.id }}{{ block.super }}
     </table>
 </div>
 <div class="module">
-    <h2>Total bought</h2>
+    <h2>{% translate 'Total bought' %}</h2>
     <table style="width: 100%;">
         <thead>
         <tr>
-            <th>Product</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Total</th>
+            <th>{% translate 'Product' %}</th>
+            <th>{% translate 'Price' %}</th>
+            <th>{% translate 'Quantity' %}</th>
+            <th>{% translate 'Total' %}</th>
         </tr>
         </thead>
         <tbody>
@@ -73,17 +74,17 @@ Order {{ order.id }}{{ block.super }}
         {% endfor %}
         {% if order.coupon %}
         <tr>
-            <td colspan="3">SubTotal</td>
+            <td colspan="3">{% translate 'SubTotal' %}</td>
             <td>${{order.get_total_cost_before_discount|floatformat:2}}</td>
         </tr>
         <tr>
-            <td>"{{order.coupon.code}}" Coupon
+            <td>"{{order.coupon.code}}" {% translate 'Coupon' %}
                 {{order.get_discount}} %OFF</td>
             <td>-${{order.get_discount|floatformat:2}}</td>
         </tr>
         {% endif %}
         <tr class="total">
-            <td colspan="3">Total</td>
+            <td colspan="3">{% translate 'Total' %}</td>
             <td class="num" >${{order.get_total_cost|floatformat:2}}</td>
         </tr>
         </tbody>

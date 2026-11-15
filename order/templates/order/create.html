@@ -1,12 +1,21 @@
 {% extends 'base.html' %}
-{% block title%} Checkout {% endblock%}
+{% load i18n %}
+{% block title%} {% translate 'Checkout' %} {% endblock%}
 {% block content%}
 <div class="container py-5">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    {% endif %}
     <div class="row g-5">
         <!-- ستون فرم ثبت سفارش -->
         <div class="col-lg-8">
             <div class="card shadow-sm border-0 bg-light p-4">
-                <h3 class="mb-4 text-primary fw-bold">Checkout</h3>
+                <h3 class="mb-4 text-primary fw-bold">{% translate 'Checkout' %}</h3>
                 <form action="" method="post" novalidate>
                     {% csrf_token %}
                         <div class="django-form-fields">
@@ -14,7 +23,7 @@
                     </div>
                     
                     <button type="submit" class="btn btn-primary  mt-3 shadow-sm">
-                        Place order
+                        {% translate 'Place order' %}
                     </button>
                 </form>
             </div>
@@ -23,7 +32,7 @@
         <!-- ستون خلاصه سبد خرید -->
         <div class="col-lg-4">
             <div class="card shadow-sm border-0 bg-light p-4">
-                <h4 class="mb-3 fw-bold text-dark">Your Order</h4>
+                <h4 class="mb-3 fw-bold text-dark">{% translate 'Your Order' %}</h4>
                 
                 <ul class="list-group list-group-flush mb-3 bg-transparent">
                     {% for item in cart %}
@@ -48,7 +57,7 @@
                 <hr>
 
                 <div class="d-flex justify-content-between align-items-center mt-2">
-                    <h5 class="mb-0 fw-bold">Total:</h5>
+                    <h5 class="mb-0 fw-bold">{% translate 'Total' %}:</h5>
                     <h4 class="mb-0 text-danger fw-bold">${{ cart.get_total_price_after_discount|floatformat:2 }}</h4>
                 </div>
             </div>

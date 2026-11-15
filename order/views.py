@@ -3,6 +3,7 @@ import os
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib import messages
 
 from django.conf import settings
 from .forms import OrderForm
@@ -11,6 +12,7 @@ from .models import Order,OrderItem
 from .tasks import order_created
 from django.template.loader import render_to_string
 from django.contrib.staticfiles import finders
+from django.utils.translation import gettext as _
 import weasyprint
 def order_create(request):
     cart=Cart(request)
@@ -28,6 +30,9 @@ def order_create(request):
             order_created.delay(order.id)
             request.session['order_id']=order.id
             return redirect("payment:process")
+        else:
+            messages.error(request,_("There was an error with your order. Please check the fields below."))
+            return render(request,"order/create.html",{"form":form,"cart":cart})        
     else:    
         form=OrderForm()
         return render(request,"order/create.html",{"form":form,"cart":cart})

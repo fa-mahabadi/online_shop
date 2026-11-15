@@ -1,0 +1,176 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-15 16:14+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: order/models.py:10
+msgid "first_name"
+msgstr ""
+
+#: order/models.py:11
+msgid "last_name"
+msgstr ""
+
+#: order/models.py:12
+msgid "email"
+msgstr ""
+
+#: order/models.py:13
+msgid "address"
+msgstr ""
+
+#: order/models.py:14
+msgid "postal_code"
+msgstr ""
+
+#: order/models.py:15
+msgid "city"
+msgstr ""
+
+#: order/models.py:18
+msgid "paid"
+msgstr ""
+
+#: order/models.py:21
+msgid "discount"
+msgstr ""
+
+#: order/templates/order/create.html:3 order/templates/order/create.html:18
+msgid "Checkout"
+msgstr ""
+
+#: order/templates/order/create.html:26
+msgid "Place order"
+msgstr ""
+
+#: order/templates/order/create.html:35
+msgid "Your Order"
+msgstr ""
+
+#: order/templates/order/create.html:60 order/templates/order/detail.html:63
+#: order/templates/order/detail.html:87 order/templates/order/pdf.html:52
+msgid "Total"
+msgstr ""
+
+#: order/templates/order/created.html:3 order/templates/order/created.html:6
+msgid "Thank you"
+msgstr ""
+
+#: order/templates/order/created.html:7
+msgid "Your order has been successfully completed. Your order num"
+msgstr ""
+
+#: order/templates/order/detail.html:4
+msgid "Order"
+msgstr ""
+
+#: order/templates/order/detail.html:18
+msgid "Order Print"
+msgstr ""
+
+#: order/templates/order/detail.html:23
+msgid "Created"
+msgstr ""
+
+#: order/templates/order/detail.html:27
+msgid "Customer"
+msgstr ""
+
+#: order/templates/order/detail.html:31
+msgid "Email"
+msgstr ""
+
+#: order/templates/order/detail.html:35
+msgid "Address"
+msgstr ""
+
+#: order/templates/order/detail.html:39
+msgid "Total amount"
+msgstr ""
+
+#: order/templates/order/detail.html:43
+msgid "Status"
+msgstr ""
+
+#: order/templates/order/detail.html:44 order/templates/order/pdf.html:57
+msgid "Paid"
+msgstr ""
+
+#: order/templates/order/detail.html:44
+msgid "Pending Payment"
+msgstr ""
+
+#: order/templates/order/detail.html:47
+msgid "stripe Payment"
+msgstr ""
+
+#: order/templates/order/detail.html:56
+msgid "Total bought"
+msgstr ""
+
+#: order/templates/order/detail.html:60 order/templates/order/pdf.html:22
+msgid "Product"
+msgstr ""
+
+#: order/templates/order/detail.html:61 order/templates/order/pdf.html:23
+msgid "Price"
+msgstr ""
+
+#: order/templates/order/detail.html:62 order/templates/order/pdf.html:24
+msgid "Quantity"
+msgstr ""
+
+#: order/templates/order/detail.html:77
+msgid "SubTotal"
+msgstr ""
+
+#: order/templates/order/detail.html:81 order/templates/order/pdf.html:43
+msgid "Coupon"
+msgstr ""
+
+#: order/templates/order/pdf.html:5
+msgid "My Shop"
+msgstr ""
+
+#: order/templates/order/pdf.html:6
+msgid "Invoice.no"
+msgstr ""
+
+#: order/templates/order/pdf.html:11
+msgid "Bill to"
+msgstr ""
+
+#: order/templates/order/pdf.html:18
+msgid "Item bought"
+msgstr ""
+
+#: order/templates/order/pdf.html:25
+msgid "Cost"
+msgstr ""
+
+#: order/templates/order/pdf.html:39
+msgid "Sub Total"
+msgstr ""
+
+#: order/templates/order/pdf.html:57
+msgid "Pending"
+msgstr ""
+
+#: order/views.py:34
+msgid "There was an error with your order. Please check the fields below."
+msgstr ""

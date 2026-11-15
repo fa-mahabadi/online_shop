@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
-{% block title%} Thank you {% endblock%}
+{% load i18n %}
+{% block title%} {% translate 'Thank you' %} {% endblock%}
 {% block content%}
 <div class="card m-3 p-5">
-    <h2>Thank you</h2>
-<p>Your order has been successfully completed. Your order num
+    <h2>{% translate 'Thank you' %}</h2>
+<p>{% translate 'Your order has been successfully completed. Your order num' %}
 <strong>{{ order.id }}</strong>.</p>
 </div>
 {% endblock%}
