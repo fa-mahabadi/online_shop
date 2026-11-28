@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title%} {% translate 'Checkout' %} {% endblock%}
+{% block content%}
+<div class="container py-5">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+    {% endif %}
+    <div class="row g-5">
+        <!-- ستون فرم ثبت سفارش -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 bg-light p-4">
+                <h3 class="mb-4 text-primary fw-bold">{% translate 'Checkout' %}</h3>
+                <form action="" method="post" novalidate>
+                    {% csrf_token %}
+                        <div class="django-form-fields">
+                        {{ form.as_p }}
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary  mt-3 shadow-sm">
+                        {% translate 'Place order' %}
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ستون خلاصه سبد خرید -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 bg-light p-4">
+                <h4 class="mb-3 fw-bold text-dark">{% translate 'Your Order' %}</h4>
+                
+                <ul class="list-group list-group-flush mb-3 bg-transparent">
+                    {% for item in cart %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                        <div>
+                            <span class="fw-semibold">{{ item.product.name }}</span>
+                            <span class="text-muted small d-block">Qty: {{ item.quantity }}</span>
+                        </div>
+                        <span class="text-success fw-bold">${{ item.total_price }}</span>
+                    </li>
+                    {% endfor %}
+                    {% if cart.coupon %}
+                    <li>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span class="fw-bold">"{{cart.coupon.code}}" {{cart.coupon.discount}} %OFF</span>
+                            <span class="text-danger fw-bold">-${{cart.get_discount}}</span>
+                        </div>
+                    </li>
+                    {% endif %}
+                </ul>
+
+                <hr>
+
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <h5 class="mb-0 fw-bold">{% translate 'Total' %}:</h5>
+                    <h4 class="mb-0 text-danger fw-bold">${{ cart.get_total_price_after_discount|floatformat:2 }}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock%}

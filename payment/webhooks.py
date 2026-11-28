@@ -1,0 +1,41 @@
+import stripe
+from django.conf import settings
+from django.http import HttpResponse
+from django.views.decorators.csrf import csrf_exempt
+from .tasks import payment_complete
+from order.models import Order
+from shop.models import Product
+from shop.recommander import Recommander
+
+@csrf_exempt
+def stripe_webhook(request):
+    payload=request.body
+    sig_header=request.META["HTTP_STRIPE_SIGNATURE"]
+    event=None
+    try:
+       event=stripe.Webhook.construct_event(payload,sig_header,settings.STRIPE_WEBHOOK_SECRET)
+    except ValueError as e:
+        return HttpResponse(status=400)
+    except stripe.SignatureVerificationError as e:
+        return HttpResponse(status=400)
+    if event.type=="checkout.session.completed":
+        session = event.data.object 
+        if not session.client_reference_id:
+            print("Warning: Received checkout session without client_reference_id.")
+            return HttpResponse(status=200)
+        if (session.mode=="payment" and session.payment_status=="paid"):
+            try:
+                order=Order.objects.get(id=session.client_reference_id)
+            except Order.DoesNotExist:
+                return HttpResponse(status=404)
+            order.paid=True
+            order.stripe_id=session.payment_intent
+            order.save()
+            product_ids=order.items.values_list('product_id')
+            products=Product.objects.filter(id__in=product_ids)
+            recommander=Recommander()
+            recommander.product_bought(products)
+            payment_complete.delay(order.id)
+    return HttpResponse(status=200)
+
+
