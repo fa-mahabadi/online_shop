@@ -19,7 +19,10 @@ def stripe_webhook(request):
     except stripe.SignatureVerificationError as e:
         return HttpResponse(status=400)
     if event.type=="checkout.session.completed":
-        session=event.data.object
+        session = event.data.object 
+        if not session.client_reference_id:
+            print("Warning: Received checkout session without client_reference_id.")
+            return HttpResponse(status=200)
         if (session.mode=="payment" and session.payment_status=="paid"):
             try:
                 order=Order.objects.get(id=session.client_reference_id)
